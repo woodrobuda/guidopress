@@ -1,10 +1,10 @@
-fastapi==0.163.2
-uvicorn[standard]==0.54.0
-sqlalchemy==2.1.9
-psycopg[binary]==3.3.9
-pydantic==2.14.3
-pydantic-settings==2.16.3
+fastapi==0.168.4
+uvicorn[standard]==0.58.0
+sqlalchemy==2.1.10
+psycopg[binary]==3.3.10
+pydantic==2.14.4
+pydantic-settings==2.16.4
 pyjwt[crypto]==2.15.1
 nh3==0.3.8
 alembic==1.20.1
-httpx==0.28.1
+httpx==0.29.0
