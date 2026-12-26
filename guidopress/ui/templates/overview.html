@@ -1,0 +1,25 @@
+{# Copyright 2026 Roy Woods #}
+{% extends "base.html" %}
+{% block content %}
+<p class="lead">Welcome, {{ user.user_id }}. Your roles: {{ user.roles|sort|join(", ") or "none" }}.</p>
+<p>This application is <strong>AI-enabled</strong>. AI drafting and summaries are <strong>off</strong> unless an operator sets <code>AI_ENABLED=true</code>. Anything the model produces is a draft labelled for human review, approval and publish. See <code>docs/AI.md</code>.</p>
+{% if counts %}
+<ul class="stats">
+  {% for status, n in counts.items() %}
+  <li class="stat"><a href="/content?status={{ status }}"><span class="num">{{ n }}</span><span class="label">{{ status|replace("_", " ") }}</span></a></li>
+  {% endfor %}
+  {% if due is not none %}<li class="stat"><a href="/review"><span class="num">{{ due }}</span><span class="label">periodic reviews due</span></a></li>{% endif %}
+</ul>
+{% else %}
+<div class="card"><p>Your account has no guidopress role yet. Ask an administrator to grant author, reviewer or publisher.</p></div>
+{% endif %}
+<div class="card">
+  <h2>What you can do</h2>
+  <ul>
+    {% if user.has("author", "admin") %}<li><a href="/content/new">Write a new draft</a>, edit your drafts and submit them for review.</li>{% endif %}
+    {% if user.has("reviewer", "admin") %}<li><a href="/review">Review submissions</a>: approve or reject (with a reason), and record periodic reviews.</li>{% endif %}
+    {% if user.has("publisher", "admin") %}<li><a href="/publish">Publish approved content</a> or withdraw live content.</li>{% endif %}
+    <li>See the <a href="/calendar">publication calendar</a> for publish dates and review due dates.</li>
+  </ul>
+</div>
+{% endblock %}

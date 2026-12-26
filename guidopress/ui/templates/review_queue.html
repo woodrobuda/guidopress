@@ -1,0 +1,17 @@
+{# Copyright 2026 Roy Woods #}
+{% extends "base.html" %}
+{% block content %}
+<div class="table-wrap"><table>
+  <caption>Awaiting review ({{ pending|length }})</caption>
+  <thead><tr><th scope="col">Title</th><th scope="col">Owner</th><th scope="col">Revision</th><th scope="col">Updated (UTC)</th></tr></thead>
+  <tbody>{% for i in pending %}<tr><td><a href="/content/{{ i.id }}">{{ i.revision.title }}</a></td><td>{{ i.owner_id }}</td><td>{{ i.current_revision }}</td><td>{{ i.updated_at[:16]|replace("T", " ") }}</td></tr>
+  {% else %}<tr><td colspan="4">Nothing is waiting for review.</td></tr>{% endfor %}</tbody>
+</table></div>
+<div class="table-wrap"><table>
+  <caption>Live content due for periodic or source-change re-review ({{ periodic|length }})</caption>
+  <thead><tr><th scope="col">Slug</th><th scope="col">Review due (UTC)</th><th scope="col">Reason</th></tr></thead>
+  <tbody>{% for r in periodic %}<tr><td><a href="/content/{{ r.id }}">{{ r.slug }}</a></td><td>{{ (r.review_due_at or "-")[:10] }}{% if r.overdue %} <span class="pill bad">overdue</span>{% endif %}</td><td>{{ r.rereview_reason or ("source changed" if r.needs_rereview else "scheduled") }}</td></tr>
+  {% else %}<tr><td colspan="3">No live content is due for re-review.</td></tr>{% endfor %}</tbody>
+</table></div>
+<p class="hint">Separation of duties: you cannot approve or reject content you wrote or submitted.</p>
+{% endblock %}

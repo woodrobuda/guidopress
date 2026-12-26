@@ -1,0 +1,64 @@
+{
+  "review_cycle_days": {
+    "1": 30,
+    "12": 365,
+    "6": 183
+  },
+  "statuses": [
+    "draft",
+    "in_review",
+    "rejected",
+    "approved",
+    "published",
+    "withdrawn"
+  ],
+  "target": {
+    "approve": "approved",
+    "edit": "draft",
+    "publish": "published",
+    "reject": "rejected",
+    "submit": "in_review",
+    "withdraw": "withdrawn"
+  },
+  "transitions": {
+    "approve": {
+      "in_review": [
+        "approved"
+      ]
+    },
+    "edit": {
+      "draft": [
+        "draft"
+      ],
+      "published": [
+        "draft"
+      ],
+      "rejected": [
+        "draft"
+      ],
+      "withdrawn": [
+        "draft"
+      ]
+    },
+    "publish": {
+      "approved": [
+        "published"
+      ]
+    },
+    "reject": {
+      "in_review": [
+        "rejected"
+      ]
+    },
+    "submit": {
+      "draft": [
+        "in_review"
+      ]
+    },
+    "withdraw": {
+      "published": [
+        "withdrawn"
+      ]
+    }
+  }
+}

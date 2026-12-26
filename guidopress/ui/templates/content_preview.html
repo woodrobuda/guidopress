@@ -1,0 +1,10 @@
+{# Copyright 2026 Roy Woods #}
+{% extends "base.html" %}
+{% block content %}
+<p class="hint">Reader preview of revision {{ item.current_revision }} ({{ item.status|replace("_", " ") }}). This is how the article body renders on the public site.</p>
+<article class="card article">
+  <h2>{{ item.revision.title }}</h2>
+  {{ preview }}
+</article>
+<p><a href="/content/{{ item.id }}">Back to the item</a></p>
+{% endblock %}

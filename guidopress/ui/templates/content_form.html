@@ -1,0 +1,31 @@
+{# Copyright 2026 Roy Woods #}
+{% extends "base.html" %}
+{% from "macros.html" import csrf_field %}
+{% block content %}
+<form method="post" class="card form" action="{{ '/content/%d/edit'|format(item.id) if item else '/content/new' }}">
+  {{ csrf_field(csrf) }}
+  <label for="title">Title</label>
+  <input id="title" name="title" required maxlength="240" value="{{ item.revision.title if item else '' }}">
+  {% if not item %}
+  <label for="slug">URL slug (optional; lowercase letters, digits and hyphens)</label>
+  <input id="slug" name="slug" maxlength="180" pattern="[a-z0-9]+(-[a-z0-9]+)*">
+  {% if templates %}
+  <label for="template_id">Template</label>
+  <select id="template_id" name="template_id"><option value="">None</option>
+    {% for t in templates %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}
+  </select>
+  {% endif %}
+  {% endif %}
+  <label for="topic">Topic</label>
+  <input id="topic" name="topic" maxlength="120" value="{{ item.topic if item else '' }}">
+  <label for="audience">Audience (comma separated)</label>
+  <input id="audience" name="audience" maxlength="1200" value="{{ item.audience|join(', ') if item else '' }}">
+  <label for="body">Body (basic HTML: paragraphs, headings, lists, links, tables; everything else is removed)</label>
+  <textarea id="body" name="body" required rows="14" maxlength="200000">{{ item.revision.body if item else '' }}</textarea>
+  <label for="change_note">Change note</label>
+  <input id="change_note" name="change_note" maxlength="500">
+  <div class="actions"><button type="submit">{{ "Save new revision" if item else "Create draft" }}</button>
+  <a class="button secondary" href="/content{{ '/%d'|format(item.id) if item else '' }}">Cancel</a></div>
+</form>
+{% if item and item.is_live %}<p class="hint">Editing live content creates a draft; the published revision stays visible until the update is approved and published.</p>{% endif %}
+{% endblock %}

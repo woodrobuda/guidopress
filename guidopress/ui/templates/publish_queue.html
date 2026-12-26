@@ -1,0 +1,16 @@
+{# Copyright 2026 Roy Woods #}
+{% extends "base.html" %}
+{% block content %}
+<div class="table-wrap"><table>
+  <caption>Approved, ready to publish ({{ approved|length }})</caption>
+  <thead><tr><th scope="col">Title</th><th scope="col">Owner</th><th scope="col">Approved by</th><th scope="col">Revision</th></tr></thead>
+  <tbody>{% for i in approved %}<tr><td><a href="/content/{{ i.id }}">{{ i.revision.title }}</a></td><td>{{ i.owner_id }}</td><td>{{ i.approved_by }}</td><td>{{ i.current_revision }}</td></tr>
+  {% else %}<tr><td colspan="4">Nothing is waiting to be published.</td></tr>{% endfor %}</tbody>
+</table></div>
+<div class="table-wrap"><table>
+  <caption>Live on the public site ({{ live|length }})</caption>
+  <thead><tr><th scope="col">Title</th><th scope="col">Published (UTC)</th><th scope="col">Review due (UTC)</th></tr></thead>
+  <tbody>{% for i in live %}<tr><td><a href="/content/{{ i.id }}">{{ i.revision.title }}</a></td><td>{{ (i.published_at or "-")[:16]|replace("T", " ") }}</td><td>{{ (i.review_due_at or "-")[:10] }}</td></tr>
+  {% else %}<tr><td colspan="3">No live content.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

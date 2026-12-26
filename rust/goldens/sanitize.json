@@ -1,0 +1,273 @@
+{
+  "cases": [
+    {
+      "clean_html": "<p>ok</p>",
+      "input": "<script>alert(1)</script><p>ok</p>",
+      "is_valid_slug": false,
+      "plain_text": "ok",
+      "slugify": "script-alert-1-script-p-ok-p"
+    },
+    {
+      "clean_html": "",
+      "input": "<img src=x onerror=\"alert(1)\">",
+      "is_valid_slug": false,
+      "plain_text": "",
+      "slugify": "img-src-x-onerror-alert-1"
+    },
+    {
+      "clean_html": "<a rel=\"noopener noreferrer nofollow\">x</a>",
+      "input": "<a href=\"javascript:alert(1)\">x</a>",
+      "is_valid_slug": false,
+      "plain_text": "x",
+      "slugify": "a-href-javascript-alert-1-x-a"
+    },
+    {
+      "clean_html": "<p>s</p>",
+      "input": "<p style=\"background:url(x)\">s</p>",
+      "is_valid_slug": false,
+      "plain_text": "s",
+      "slugify": "p-style-background-url-x-s-p"
+    },
+    {
+      "clean_html": "",
+      "input": "<iframe src='https://evil'></iframe>",
+      "is_valid_slug": false,
+      "plain_text": "",
+      "slugify": "iframe-src-https-evil-iframe"
+    },
+    {
+      "clean_html": "",
+      "input": "<svg><animate onbegin=alert(1)></svg>",
+      "is_valid_slug": false,
+      "plain_text": "",
+      "slugify": "svg-animate-onbegin-alert-1-svg"
+    },
+    {
+      "clean_html": "<a rel=\"noopener noreferrer nofollow\">x</a>",
+      "input": "<a href=\"data:text/html;base64,PHNjcmlwdD4=\">x</a>",
+      "is_valid_slug": false,
+      "plain_text": "x",
+      "slugify": "a-href-data-text-html-base64-phnjcmlwdd4-x-a"
+    },
+    {
+      "clean_html": "<p>x</p>",
+      "input": "<!-- secret --><p>x</p>",
+      "is_valid_slug": false,
+      "plain_text": "x",
+      "slugify": "secret-p-x-p"
+    },
+    {
+      "clean_html": "",
+      "input": "<form action=/x><input></form>",
+      "is_valid_slug": false,
+      "plain_text": "",
+      "slugify": "form-action-x-input-form"
+    },
+    {
+      "clean_html": "<h2>Title</h2><p><strong>Bold</strong> <a href=\"https://nhs.example/x\" rel=\"noopener noreferrer nofollow\">link</a></p>",
+      "input": "<h2>Title</h2><p><strong>Bold</strong> <a href=\"https://nhs.example/x\">link</a></p>",
+      "is_valid_slug": false,
+      "plain_text": "TitleBold link",
+      "slugify": "h2-title-h2-p-strong-bold-strong-a-href-https-nhs-example-x-link-a-p"
+    },
+    {
+      "clean_html": "<p>Hi</p>",
+      "input": "<p>Hi</p><script>alert(1)</script>",
+      "is_valid_slug": false,
+      "plain_text": "Hi",
+      "slugify": "p-hi-p-script-alert-1-script"
+    },
+    {
+      "clean_html": "<b>Heart</b> health",
+      "input": "<b>Heart</b> health",
+      "is_valid_slug": false,
+      "plain_text": "Heart health",
+      "slugify": "b-heart-b-health"
+    },
+    {
+      "clean_html": "<b>Hello</b>  world",
+      "input": "  <b>Hello</b>\u0000  world ",
+      "is_valid_slug": false,
+      "plain_text": "Hello world",
+      "slugify": "b-hello-b-world"
+    },
+    {
+      "clean_html": "Fish &amp; chips",
+      "input": "Fish &amp; chips",
+      "is_valid_slug": false,
+      "plain_text": "Fish & chips",
+      "slugify": "fish-amp-chips"
+    },
+    {
+      "clean_html": "&lt;script&gt;alert(1)&lt;/script&gt;",
+      "input": "&lt;script&gt;alert(1)&lt;/script&gt;",
+      "is_valid_slug": false,
+      "plain_text": "scriptalert(1)/script",
+      "slugify": "lt-script-gt-alert-1-lt-script-gt"
+    },
+    {
+      "clean_html": "<p>Synthetic educational content for testing only.</p>",
+      "input": "<p>Synthetic educational content for testing only.</p>",
+      "is_valid_slug": false,
+      "plain_text": "Synthetic educational content for testing only.",
+      "slugify": "p-synthetic-educational-content-for-testing-only-p"
+    },
+    {
+      "clean_html": "Synthetic educational content for testing only.",
+      "input": "Synthetic educational content for testing only.",
+      "is_valid_slug": false,
+      "plain_text": "Synthetic educational content for testing only.",
+      "slugify": "synthetic-educational-content-for-testing-only"
+    },
+    {
+      "clean_html": "<a href=\"mailto:editor@example.test\" rel=\"noopener noreferrer nofollow\">mail</a>",
+      "input": "<a href=\"mailto:editor@example.test\">mail</a>",
+      "is_valid_slug": false,
+      "plain_text": "mail",
+      "slugify": "a-href-mailto-editor-example-test-mail-a"
+    },
+    {
+      "clean_html": "<a rel=\"noopener noreferrer nofollow\">no</a>",
+      "input": "<a href=\"http://insecure.example\">no</a>",
+      "is_valid_slug": false,
+      "plain_text": "no",
+      "slugify": "a-href-http-insecure-example-no-a"
+    },
+    {
+      "clean_html": "<table><thead><tr><th scope=\"col\">A</th></tr></thead><tbody><tr><td>B</td></tr></tbody></table>",
+      "input": "<table><thead><tr><th scope='col'>A</th></tr></thead><tbody><tr><td>B</td></tr></tbody></table>",
+      "is_valid_slug": false,
+      "plain_text": "AB",
+      "slugify": "table-thead-tr-th-scope-col-a-th-tr-thead-tbody-tr-td-b-td-tr-tbody-table"
+    },
+    {
+      "clean_html": "drop<h3>keep</h3>",
+      "input": "<h1>drop</h1><h3>keep</h3>",
+      "is_valid_slug": false,
+      "plain_text": "dropkeep",
+      "slugify": "h1-drop-h1-h3-keep-h3"
+    },
+    {
+      "clean_html": "<blockquote>q</blockquote><hr><br>",
+      "input": "<blockquote>q</blockquote><hr><br>",
+      "is_valid_slug": false,
+      "plain_text": "q",
+      "slugify": "blockquote-q-blockquote-hr-br"
+    },
+    {
+      "clean_html": "<ul><li>one</li></ul>",
+      "input": "<ul><li>one</li></ul>",
+      "is_valid_slug": false,
+      "plain_text": "one",
+      "slugify": "ul-li-one-li-ul"
+    },
+    {
+      "clean_html": "<span>s</span><abbr title=\"t\">abbr</abbr>",
+      "input": "<span>s</span><abbr title='t'>abbr</abbr>",
+      "is_valid_slug": false,
+      "plain_text": "sabbr",
+      "slugify": "span-s-span-abbr-title-t-abbr-abbr"
+    },
+    {
+      "clean_html": "<p>unclosed</p>",
+      "input": "<p>unclosed",
+      "is_valid_slug": false,
+      "plain_text": "unclosed",
+      "slugify": "p-unclosed"
+    },
+    {
+      "clean_html": "plain text only",
+      "input": "plain text only",
+      "is_valid_slug": false,
+      "plain_text": "plain text only",
+      "slugify": "plain-text-only"
+    },
+    {
+      "clean_html": "<p></p>",
+      "input": "<p></p>",
+      "is_valid_slug": false,
+      "plain_text": "",
+      "slugify": "p-p"
+    }
+  ],
+  "escape_like": [
+    {
+      "input": "50%_\\x",
+      "output": "50\\%\\_\\\\x"
+    },
+    {
+      "input": "plain",
+      "output": "plain"
+    },
+    {
+      "input": "100%",
+      "output": "100\\%"
+    },
+    {
+      "input": "a_b",
+      "output": "a\\_b"
+    }
+  ],
+  "slug_checks": [
+    {
+      "input": "  \u00dcn\u00efc\u00f6d\u00e9 -- T\u00ebxt__42 ",
+      "slugify": "unicode-text-42",
+      "valid": false
+    },
+    {
+      "input": "Caf\u00e9  & C\u00f4te: Hydration!",
+      "slugify": "cafe-cote-hydration",
+      "valid": false
+    },
+    {
+      "input": "!!!",
+      "slugify": "",
+      "valid": false
+    },
+    {
+      "input": "Heart health basics",
+      "slugify": "heart-health-basics",
+      "valid": false
+    },
+    {
+      "input": "ok-slug-1",
+      "slugify": "ok-slug-1",
+      "valid": true
+    },
+    {
+      "input": "Bad",
+      "slugify": "bad",
+      "valid": false
+    },
+    {
+      "input": "a",
+      "slugify": "a",
+      "valid": false
+    },
+    {
+      "input": "UPPER",
+      "slugify": "upper",
+      "valid": false
+    },
+    {
+      "input": "trailing-",
+      "slugify": "trailing",
+      "valid": false
+    },
+    {
+      "input": "double--dash",
+      "slugify": "double-dash",
+      "valid": false
+    },
+    {
+      "input": "sp ace",
+      "slugify": "sp-ace",
+      "valid": false
+    },
+    {
+      "input": "../etc",
+      "slugify": "etc",
+      "valid": false
+    }
+  ]
+}

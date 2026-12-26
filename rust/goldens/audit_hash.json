@@ -1,0 +1,61 @@
+{
+  "cases": [
+    {
+      "action": "content.created",
+      "actor_id": "dev:alice",
+      "created_at": "2026-10-31T18:00:00.123456+00:00",
+      "details": {
+        "revision": 1
+      },
+      "hash": "60163d7b02180260e5aa8081386377055f2f3270df59c9be4a4df18389d94535",
+      "object_id": "1",
+      "object_type": "content",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 1
+    },
+    {
+      "action": "content.submitted",
+      "actor_id": "dev:alice",
+      "created_at": "2026-10-31T18:00:00.123456+00:00",
+      "details": {
+        "revision": 1
+      },
+      "hash": "fc42a9268946aa4bb67aed4e576cff015fdc00186bfef67eebcc2aceb3768e03",
+      "object_id": "1",
+      "object_type": "content",
+      "prev_hash": "abc",
+      "seq": 2
+    },
+    {
+      "action": "content.created",
+      "actor_id": "dev:alice",
+      "created_at": "2026-10-31T18:00:00.123456+00:00",
+      "details": {
+        "reason": "synthetic cafe note",
+        "revision": 1
+      },
+      "hash": "749f34feb26f4b26d11369b9dee95d5059569aa19d4941c7dcf3d8db949921cc",
+      "object_id": "1",
+      "object_type": "content",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 1
+    },
+    {
+      "action": "content.approved",
+      "actor_id": "dev:bob",
+      "created_at": "2026-10-31T18:00:00.123456+00:00",
+      "details": {
+        "revision": 1,
+        "roles": [
+          "reviewer"
+        ]
+      },
+      "hash": "fe643a668ec656523df87efbe4bb1d6af59d113b0d7e071be6533876ca4daaae",
+      "object_id": "1",
+      "object_type": "content",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "seq": 3
+    }
+  ],
+  "genesis": "0000000000000000000000000000000000000000000000000000000000000000"
+}

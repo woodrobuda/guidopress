@@ -1,0 +1,12 @@
+.git
+.github
+.venv
+**/__pycache__
+*.db
+.env
+.env.*
+secrets/
+tests/
+docs/
+.coverage
+htmlcov/

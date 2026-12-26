@@ -1,0 +1,183 @@
+{
+  "accepted": [
+    {
+      "audience": [
+        "patient"
+      ],
+      "body": "<p>Synthetic educational content for testing only.</p>",
+      "change_note": "Initial draft",
+      "input": {
+        "audience": [
+          "patient"
+        ],
+        "body": "<p>Synthetic educational content for testing only.</p>",
+        "metadata": {
+          "reading_level": "plain"
+        },
+        "slug": "heart-health-basics",
+        "title": "Heart health basics",
+        "topic": "wellness"
+      },
+      "metadata": {
+        "reading_level": "plain"
+      },
+      "slug": "heart-health-basics",
+      "title": "Heart health basics",
+      "topic": "wellness"
+    },
+    {
+      "audience": [
+        "patient",
+        "carer"
+      ],
+      "body": "<p>Hi</p>",
+      "change_note": "Initial draft",
+      "input": {
+        "audience": [
+          "<b>patient</b>",
+          "patient",
+          "carer"
+        ],
+        "body": "<p>Hi</p><script>alert(1)</script>",
+        "metadata": {
+          "level": "<b>plain</b>",
+          "n": 3,
+          "none": null,
+          "ok": true
+        },
+        "title": "<b>Heart</b> health",
+        "topic": "<i>cardio</i>"
+      },
+      "metadata": {
+        "level": "plain",
+        "n": 3,
+        "none": null,
+        "ok": true
+      },
+      "slug": "heart-health",
+      "title": "Heart health",
+      "topic": "cardio"
+    },
+    {
+      "audience": [],
+      "body": "Synthetic example.",
+      "change_note": "Initial draft",
+      "input": {
+        "body": "Synthetic example.",
+        "title": "Caf\u00e9  & C\u00f4te: Hydration!"
+      },
+      "metadata": {},
+      "slug": "cafe-cote-hydration",
+      "title": "Caf\u00e9 & C\u00f4te: Hydration!",
+      "topic": ""
+    }
+  ],
+  "reason_empty_rejected": true,
+  "reason_ok": "outdated leaflet",
+  "rejected": [
+    {
+      "input": {
+        "body": "x",
+        "title": ""
+      },
+      "ok": false
+    },
+    {
+      "input": {
+        "body": "x",
+        "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "ok": false
+    },
+    {
+      "input": {
+        "body": "x",
+        "title": "<b></b>"
+      },
+      "ok": false
+    },
+    {
+      "input": {
+        "body": "<script>only</script>",
+        "title": "t"
+      },
+      "ok": false
+    },
+    {
+      "input": {
+        "body": "x",
+        "metadata": {
+          "nested": {
+            "a": 1
+          }
+        },
+        "title": "t"
+      },
+      "ok": false
+    },
+    {
+      "input": {
+        "body": "x",
+        "metadata": {
+          "bad key!": 1
+        },
+        "title": "t"
+      },
+      "ok": false
+    },
+    {
+      "input": {
+        "audience": [
+          ""
+        ],
+        "body": "x",
+        "title": "t"
+      },
+      "ok": false
+    },
+    {
+      "input": {
+        "body": "x",
+        "title": "t",
+        "unexpected": 1
+      },
+      "ok": false
+    },
+    {
+      "input": {
+        "body": "x",
+        "template_id": 0,
+        "title": "t"
+      },
+      "ok": false
+    },
+    {
+      "input": {
+        "body": "x",
+        "slug": "UPPER",
+        "title": "t"
+      },
+      "ok": false
+    },
+    {
+      "input": {
+        "body": "x",
+        "slug": "a",
+        "title": "t"
+      },
+      "ok": false
+    }
+  ],
+  "template": {
+    "description": "",
+    "metadata_schema": {
+      "level": "plain"
+    },
+    "name": "Leaflet"
+  },
+  "update": {
+    "body": "<p>Hi</p>",
+    "change_note": "Updated draft",
+    "title": "Heart health"
+  }
+}

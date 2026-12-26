@@ -1,0 +1,51 @@
+[project]
+name = "guidopress"
+version = "1.0.0"
+description = "Secure patient-information content publishing service (synthetic data only)."
+requires-python = ">=3.12"
+license = "Apache-2.0"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+filterwarnings = [
+    "error::DeprecationWarning:guidopress.*",
+    "ignore:Using `httpx` with `starlette.testclient`",
+]
+log_level = "WARNING"
+
+[tool.coverage.run]
+source = ["guidopress"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "S", "UP", "N", "C4", "SIM", "RUF", "ASYNC", "PT", "C90"]
+ignore = ["B008", "RUF012"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["PT018", "S101", "S105", "S106", "PT011", "S311"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 12
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+packages = ["guidopress"]
+
+[[tool.mypy.overrides]]
+module = ["nh3"]
+ignore_missing_imports = true
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]

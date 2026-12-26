@@ -1,0 +1,297 @@
+{
+  "disclaimer": "synthetic fixtures only",
+  "steps": [
+    {
+      "body": {
+        "ai_assisted": false,
+        "approved_by": null,
+        "approved_revision": null,
+        "audience": [
+          "patient"
+        ],
+        "current_revision": 1,
+        "id": 1,
+        "is_live": false,
+        "needs_rereview": false,
+        "owner_id": "dev:alice",
+        "published_revision": null,
+        "revision": {
+          "ai_label": null,
+          "ai_model": null,
+          "body": "<p>Synthetic educational content for testing only.</p>",
+          "change_note": "Initial draft",
+          "created_by": "dev:alice",
+          "metadata_json": {
+            "reading_level": "plain"
+          },
+          "provenance": "human",
+          "revision_number": 1,
+          "title": "Heart health basics"
+        },
+        "slug": "heart-health-basics",
+        "status": "draft",
+        "topic": "wellness"
+      },
+      "name": "create",
+      "status": 201
+    },
+    {
+      "body": {
+        "ai_assisted": false,
+        "approved_by": null,
+        "approved_revision": null,
+        "audience": [
+          "patient"
+        ],
+        "current_revision": 1,
+        "id": 1,
+        "is_live": false,
+        "needs_rereview": false,
+        "owner_id": "dev:alice",
+        "published_revision": null,
+        "revision": {
+          "ai_label": null,
+          "ai_model": null,
+          "body": "<p>Synthetic educational content for testing only.</p>",
+          "change_note": "Initial draft",
+          "created_by": "dev:alice",
+          "metadata_json": {
+            "reading_level": "plain"
+          },
+          "provenance": "human",
+          "revision_number": 1,
+          "title": "Heart health basics"
+        },
+        "slug": "heart-health-basics",
+        "status": "in_review",
+        "topic": "wellness"
+      },
+      "name": "submit",
+      "status": 200
+    },
+    {
+      "detail": {
+        "detail": "Insufficient role"
+      },
+      "name": "author_approve_denied",
+      "status": 403
+    },
+    {
+      "body": {
+        "ai_assisted": false,
+        "approved_by": "dev:bob",
+        "approved_revision": 1,
+        "audience": [
+          "patient"
+        ],
+        "current_revision": 1,
+        "id": 1,
+        "is_live": false,
+        "needs_rereview": false,
+        "owner_id": "dev:alice",
+        "published_revision": null,
+        "revision": {
+          "ai_label": null,
+          "ai_model": null,
+          "body": "<p>Synthetic educational content for testing only.</p>",
+          "change_note": "Initial draft",
+          "created_by": "dev:alice",
+          "metadata_json": {
+            "reading_level": "plain"
+          },
+          "provenance": "human",
+          "revision_number": 1,
+          "title": "Heart health basics"
+        },
+        "slug": "heart-health-basics",
+        "status": "approved",
+        "topic": "wellness"
+      },
+      "name": "approve",
+      "status": 200
+    },
+    {
+      "body": {
+        "ai_assisted": false,
+        "approved_by": "dev:bob",
+        "approved_revision": 1,
+        "audience": [
+          "patient"
+        ],
+        "current_revision": 1,
+        "id": 1,
+        "is_live": true,
+        "needs_rereview": false,
+        "owner_id": "dev:alice",
+        "published_revision": 1,
+        "revision": {
+          "ai_label": null,
+          "ai_model": null,
+          "body": "<p>Synthetic educational content for testing only.</p>",
+          "change_note": "Initial draft",
+          "created_by": "dev:alice",
+          "metadata_json": {
+            "reading_level": "plain"
+          },
+          "provenance": "human",
+          "revision_number": 1,
+          "title": "Heart health basics"
+        },
+        "slug": "heart-health-basics",
+        "status": "published",
+        "topic": "wellness"
+      },
+      "name": "publish",
+      "status": 200
+    },
+    {
+      "body": {
+        "audience": [
+          "patient"
+        ],
+        "body": "<p>Synthetic educational content for testing only.</p>",
+        "metadata": {
+          "reading_level": "plain"
+        },
+        "revision": 1,
+        "slug": "heart-health-basics",
+        "title": "Heart health basics",
+        "topic": "wellness"
+      },
+      "name": "public_get",
+      "status": 200
+    },
+    {
+      "body": {
+        "ai_assisted": false,
+        "approved_by": null,
+        "approved_revision": null,
+        "audience": [],
+        "current_revision": 2,
+        "id": 1,
+        "is_live": true,
+        "needs_rereview": false,
+        "owner_id": "dev:alice",
+        "published_revision": 1,
+        "revision": {
+          "ai_label": null,
+          "ai_model": null,
+          "body": "<p>Updated synthetic educational content.</p>",
+          "change_note": "Updated draft",
+          "created_by": "dev:alice",
+          "metadata_json": {},
+          "provenance": "human",
+          "revision_number": 2,
+          "title": "Heart health basics"
+        },
+        "slug": "heart-health-basics",
+        "status": "draft",
+        "topic": ""
+      },
+      "name": "edit_live",
+      "status": 200
+    },
+    {
+      "body": {
+        "audience": [],
+        "body": "<p>Synthetic educational content for testing only.</p>",
+        "metadata": {
+          "reading_level": "plain"
+        },
+        "revision": 1,
+        "slug": "heart-health-basics",
+        "title": "Heart health basics",
+        "topic": ""
+      },
+      "name": "public_still_rev1",
+      "status": 200
+    },
+    {
+      "body": {
+        "ai_assisted": false,
+        "approved_by": null,
+        "approved_revision": null,
+        "audience": [],
+        "current_revision": 2,
+        "id": 1,
+        "is_live": false,
+        "needs_rereview": false,
+        "owner_id": "dev:alice",
+        "published_revision": 1,
+        "revision": {
+          "ai_label": null,
+          "ai_model": null,
+          "body": "<p>Updated synthetic educational content.</p>",
+          "change_note": "Updated draft",
+          "created_by": "dev:alice",
+          "metadata_json": {},
+          "provenance": "human",
+          "revision_number": 2,
+          "title": "Heart health basics"
+        },
+        "slug": "heart-health-basics",
+        "status": "draft",
+        "topic": ""
+      },
+      "name": "withdraw",
+      "status": 200
+    },
+    {
+      "detail": {
+        "detail": "Published content not found"
+      },
+      "name": "public_hidden",
+      "status": 404
+    },
+    {
+      "body": {
+        "events_checked": 6,
+        "first_invalid_seq": null,
+        "valid": true
+      },
+      "name": "audit_verify",
+      "status": 200
+    },
+    {
+      "actions": [
+        "content.created",
+        "content.submitted",
+        "content.approved",
+        "content.published",
+        "content.revised",
+        "content.withdrawn"
+      ],
+      "name": "audit_actions"
+    },
+    {
+      "body": {
+        "status": "ok"
+      },
+      "name": "health",
+      "status": 200
+    },
+    {
+      "body": {
+        "roles": [
+          "author"
+        ],
+        "user_id": "dev:alice"
+      },
+      "name": "me",
+      "status": 200
+    },
+    {
+      "body": {
+        "ai_features": "disabled",
+        "enabled": false,
+        "endpoint_is_local": true,
+        "label": "AI-drafted \u2014 review before publishing",
+        "model": null,
+        "notice": "AI output is saved only as a draft revision with ai_assisted provenance and must pass human review, approval and publication (separation of duties applies).",
+        "provider": null
+      },
+      "name": "ai_status_disabled",
+      "status": 200
+    }
+  ]
+}

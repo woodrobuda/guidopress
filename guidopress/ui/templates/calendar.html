@@ -1,0 +1,16 @@
+{# Copyright 2026 Roy Woods #}
+{% extends "base.html" %}
+{% block content %}
+<nav class="pager" aria-label="Month"><a href="/calendar?month={{ prev }}">&larr; Previous</a> <strong>{{ month.strftime("%B %Y") }}</strong> <a href="/calendar?month={{ next }}">Next &rarr;</a></nav>
+<div class="table-wrap"><table class="calendar">
+  <caption>Publish dates and review due dates (UTC) for content visible to you</caption>
+  <thead><tr>{% for d in days %}<th scope="col">{{ d }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for week in weeks %}<tr>
+    {% for day in week %}<td>{% if day %}<span class="day">{{ day }}</span>
+      {% for e in events.get(day, []) %}<a class="event {{ 'ok' if e.kind == 'published' else 'warn' }}" href="/content/{{ e.item.id }}">{{ e.kind }}: {{ e.item.revision.title }}</a>{% endfor %}
+    {% endif %}</td>{% endfor %}
+  </tr>{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

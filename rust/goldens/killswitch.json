@@ -1,0 +1,111 @@
+{
+  "cases": [
+    {
+      "enabled": false,
+      "env": {}
+    },
+    {
+      "enabled": true,
+      "env": {
+        "REPO_AI_ENABLED": "1"
+      }
+    },
+    {
+      "enabled": false,
+      "env": {
+        "REPO_AI_DISABLED": "1",
+        "REPO_AI_ENABLED": "1"
+      }
+    },
+    {
+      "enabled": true,
+      "env": {
+        "REPO_AI_ENABLED": "true"
+      }
+    },
+    {
+      "enabled": true,
+      "env": {
+        "REPO_AI_ENABLED": "yes"
+      }
+    },
+    {
+      "enabled": true,
+      "env": {
+        "REPO_AI_ENABLED": "on"
+      }
+    },
+    {
+      "enabled": true,
+      "env": {
+        "REPO_AI_ENABLED": "TRUE"
+      }
+    },
+    {
+      "enabled": false,
+      "env": {
+        "REPO_AI_ENABLED": "enabled"
+      }
+    },
+    {
+      "enabled": false,
+      "env": {
+        "REPO_AI_ENABLED": "0"
+      }
+    },
+    {
+      "enabled": false,
+      "env": {
+        "REPO_AI_DISABLED": "unexpected",
+        "REPO_AI_ENABLED": "1"
+      }
+    },
+    {
+      "enabled": true,
+      "env": {
+        "REPO_AI_DISABLED": "0",
+        "REPO_AI_ENABLED": "1"
+      }
+    },
+    {
+      "enabled": true,
+      "env": {
+        "REPO_AI_DISABLED": "false",
+        "REPO_AI_ENABLED": "1"
+      }
+    },
+    {
+      "enabled": true,
+      "env": {
+        "REPO_AI_DISABLED": "no",
+        "REPO_AI_ENABLED": "1"
+      }
+    },
+    {
+      "enabled": true,
+      "env": {
+        "REPO_AI_DISABLED": "off",
+        "REPO_AI_ENABLED": "1"
+      }
+    },
+    {
+      "enabled": false,
+      "env": {
+        "REPO_AI_DISABLED": "yes",
+        "REPO_AI_ENABLED": "1"
+      }
+    },
+    {
+      "enabled": false,
+      "env": {
+        "REPO_AI_API_KEY": "sk-configured-not-real",
+        "REPO_AI_BASE_URL": "https://api.example.org/v1",
+        "REPO_AI_DISABLED": "1",
+        "REPO_AI_ENABLED": "1",
+        "REPO_AI_MODEL": "configured-model"
+      }
+    }
+  ],
+  "disabled_message": "AI access is disabled. Set REPO_AI_ENABLED=1 (and leave REPO_AI_DISABLED unset) to enable it; REPO_AI_DISABLED=1 always keeps it off. Nothing was started and no model was contacted.",
+  "exit_disabled": 3
+}

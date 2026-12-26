@@ -1,0 +1,137 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The fresh-history tests scan every reachable blob and export HEAD. A depth-1
+          # checkout would silently shrink that scan.
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install (hash-pinned)
+        run: |
+          python -m pip install --upgrade pip
+          pip install --require-hashes -r requirements.txt -r requirements-ai.txt -r requirements-ui.txt -r requirements-dev.txt
+      - name: Ruff lint
+        run: ruff check . && ruff format --check .
+      - name: Mypy (strict)
+        run: mypy
+      - name: Bandit
+        run: bandit -c pyproject.toml -r guidopress migrations
+      - name: pip-audit
+        run: pip-audit --strict -r requirements.txt && pip-audit --strict -r requirements-ai.txt && pip-audit --strict -r requirements-ui.txt && pip-audit --strict -r requirements-dev.txt
+      - name: Tests + coverage
+        run: pytest --cov --cov-report=term-missing --cov-report=xml --cov-fail-under=90
+
+  postgres-migrations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_DB: guidopress
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci-only-not-a-secret
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      APP_ENV: test
+      DATABASE_URL: postgresql+psycopg://postgres:ci-only-not-a-secret@localhost:5432/guidopress
+      PGPASSWORD: ci-only-not-a-secret
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install --require-hashes -r requirements.txt
+      - name: Create runtime role
+        run: psql -h localhost -U postgres -d guidopress -c "CREATE ROLE guidopress_app LOGIN PASSWORD 'ci-app'"
+      - name: Upgrade
+        run: alembic upgrade head
+      - name: Append-only enforcement
+        run: |
+          psql -h localhost -U postgres -d guidopress -v ON_ERROR_STOP=1 -c \
+            "INSERT INTO content_items (slug,status,owner_id,topic,audience,current_revision,created_at,updated_at) VALUES ('ci','draft','ci','', '[]',1,now(),now());
+             INSERT INTO content_revisions (item_id,revision_number,title,body,metadata_json,change_note,created_by,created_at) VALUES (1,1,'t','b','{}','', 'ci', now());"
+          if psql -h localhost -U postgres -d guidopress -v ON_ERROR_STOP=1 -c "UPDATE content_revisions SET body='x'"; then
+            echo "UPDATE on content_revisions should have failed"; exit 1; fi
+          if PGPASSWORD=ci-app psql -h localhost -U guidopress_app -d guidopress -v ON_ERROR_STOP=1 -c "DELETE FROM audit_events"; then
+            echo "runtime role must not delete audit events"; exit 1; fi
+      - name: Downgrade
+        run: alembic downgrade base
+
+  python-reference-frozen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Confirm frozen Python reference was not altered
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="${{ github.event.pull_request.base.sha }}"
+          else
+            BASE="${{ github.event.before }}"
+          fi
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            BASE="$(git rev-parse origin/main)"
+          fi
+          git diff --quiet "$BASE" HEAD -- \
+            guidopress tests migrations alembic.ini pyproject.toml \
+            requirements.in requirements.txt requirements-dev.in requirements-dev.txt \
+            requirements-ai.in requirements-ai.txt requirements-ui.in requirements-ui.txt \
+            Dockerfile docker-compose.yml
+
+  rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: rust
+    env:
+      GUIDOPRESS_TEST_NO_NETWORK: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          components: rustfmt, clippy
+      - name: Install cargo-audit and cargo-deny
+        run: cargo install cargo-audit cargo-deny --locked
+      - name: rustfmt
+        run: cargo fmt --all -- --check
+      - name: clippy
+        run: cargo clippy --all-targets --all-features -- -D warnings
+      - name: tests
+        run: cargo test --all-features
+      - name: parity
+        run: cargo run --all-features --bin guidopress-parity -- --check
+      - name: cargo audit
+        run: cargo audit
+      - name: cargo deny
+        run: cargo deny check

@@ -1,0 +1,45 @@
+{
+  "label": "AI-drafted \u2014 review before publishing",
+  "prompts": [
+    {
+      "body": "<p>Synthetic example.</p>",
+      "instruction": "",
+      "output": "Revise this patient-information article as a draft. Return only the new article body.\n\nTitle: Hydration basics\n\nArticle:\n<p>Synthetic example.</p>",
+      "task": "draft",
+      "title": "Hydration basics"
+    },
+    {
+      "body": "<p>Synthetic example.</p>",
+      "instruction": "Use shorter sentences.",
+      "output": "Revise this patient-information article as a draft. Return only the new article body.\nAuthor instruction: Use shorter sentences.\n\nTitle: Hydration basics\n\nArticle:\n<p>Synthetic example.</p>",
+      "task": "draft",
+      "title": "Hydration basics"
+    },
+    {
+      "body": "<p>Synthetic example.</p>",
+      "instruction": "",
+      "output": "Write a short plain-language summary (3-5 sentences) of this patient-information article.\n\nTitle: Hydration basics\n\nArticle:\n<p>Synthetic example.</p>",
+      "task": "summarize",
+      "title": "Hydration basics"
+    }
+  ],
+  "status_disabled": {
+    "ai_features": "disabled",
+    "enabled": false,
+    "endpoint_is_local": true,
+    "label": "AI-drafted \u2014 review before publishing",
+    "model": null,
+    "notice": "AI output is saved only as a draft revision with ai_assisted provenance and must pass human review, approval and publication (separation of duties applies).",
+    "provider": null
+  },
+  "status_enabled_fake": {
+    "ai_features": "enabled",
+    "enabled": true,
+    "endpoint_is_local": true,
+    "label": "AI-drafted \u2014 review before publishing",
+    "model": "llama3.1",
+    "notice": "AI output is saved only as a draft revision with ai_assisted provenance and must pass human review, approval and publication (separation of duties applies).",
+    "provider": "fake"
+  },
+  "system_prompt": "You help a patient-information author draft plain-language health education content. Write clear, accurate, non-alarming text at roughly a 6th-8th grade reading level. Do not give individual medical advice, do not invent statistics or citations, and say when a clinician should be consulted. Your output is a draft that qualified humans will review and approve. Return only the requested text."
+}

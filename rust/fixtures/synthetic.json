@@ -1,0 +1,89 @@
+{
+  "disclaimer": "Synthetic fixtures only. No real PHI. Research and non-clinical use.",
+  "sanitize_samples": [
+    "<script>alert(1)</script><p>ok</p>",
+    "<img src=x onerror=\"alert(1)\">",
+    "<a href=\"javascript:alert(1)\">x</a>",
+    "<p style=\"background:url(x)\">s</p>",
+    "<iframe src='https://evil'></iframe>",
+    "<svg><animate onbegin=alert(1)></svg>",
+    "<a href=\"data:text/html;base64,PHNjcmlwdD4=\">x</a>",
+    "<!-- secret --><p>x</p>",
+    "<form action=/x><input></form>",
+    "<h2>Title</h2><p><strong>Bold</strong> <a href=\"https://nhs.example/x\">link</a></p>",
+    "<p>Hi</p><script>alert(1)</script>",
+    "<b>Heart</b> health",
+    "  <b>Hello</b>\u0000  world ",
+    "Fish &amp; chips",
+    "&lt;script&gt;alert(1)&lt;/script&gt;",
+    "<p>Synthetic educational content for testing only.</p>",
+    "Synthetic educational content for testing only.",
+    "<a href=\"mailto:editor@example.test\">mail</a>",
+    "<a href=\"http://insecure.example\">no</a>",
+    "<table><thead><tr><th scope='col'>A</th></tr></thead><tbody><tr><td>B</td></tr></tbody></table>",
+    "<h1>drop</h1><h3>keep</h3>",
+    "<blockquote>q</blockquote><hr><br>",
+    "<ul><li>one</li></ul>",
+    "<span>s</span><abbr title='t'>abbr</abbr>",
+    "<p>unclosed",
+    "plain text only",
+    "<p></p>"
+  ],
+  "escape_like_samples": ["50%_\\x", "plain", "100%", "a_b"],
+  "slug_samples": [
+    "  Ünïcödé -- Tëxt__42 ",
+    "Café  & Côte: Hydration!",
+    "!!!",
+    "Heart health basics",
+    "ok-slug-1",
+    "Bad",
+    "a",
+    "UPPER",
+    "trailing-",
+    "double--dash",
+    "sp ace",
+    "../etc"
+  ],
+  "schema_accept": [
+    {
+      "slug": "heart-health-basics",
+      "title": "Heart health basics",
+      "body": "<p>Synthetic educational content for testing only.</p>",
+      "topic": "wellness",
+      "audience": ["patient"],
+      "metadata": {"reading_level": "plain"}
+    },
+    {
+      "title": "<b>Heart</b> health",
+      "body": "<p>Hi</p><script>alert(1)</script>",
+      "topic": "<i>cardio</i>",
+      "audience": ["<b>patient</b>", "patient", "carer"],
+      "metadata": {"level": "<b>plain</b>", "n": 3, "ok": true, "none": null}
+    },
+    {
+      "title": "Café  & Côte: Hydration!",
+      "body": "Synthetic example."
+    }
+  ],
+  "schema_reject": [
+    {"title": "", "body": "x"},
+    {"title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "body": "x"},
+    {"title": "<b></b>", "body": "x"},
+    {"title": "t", "body": "<script>only</script>"},
+    {"title": "t", "body": "x", "metadata": {"nested": {"a": 1}}},
+    {"title": "t", "body": "x", "metadata": {"bad key!": 1}},
+    {"title": "t", "body": "x", "audience": [""]},
+    {"title": "t", "body": "x", "unexpected": 1},
+    {"title": "t", "body": "x", "template_id": 0},
+    {"title": "t", "body": "x", "slug": "UPPER"},
+    {"title": "t", "body": "x", "slug": "a"}
+  ],
+  "draft_complete": {
+    "title": "Hydration basics",
+    "body": "<h2>What this is</h2><p>Water helps the body work well.</p><h2>What you can do</h2><p>Drink water during the day.</p><h2>When to get help</h2><p>Ask a clinician if you feel unwell.</p>"
+  },
+  "draft_incomplete": {
+    "title": "Hydration basics",
+    "body": "<p>Drink water.</p>"
+  }
+}

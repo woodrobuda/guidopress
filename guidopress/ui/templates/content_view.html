@@ -1,0 +1,55 @@
+{# Copyright 2026 Roy Woods #}
+{% extends "base.html" %}
+{% from "macros.html" import csrf_field, confirm, status_pill %}
+{% block content %}
+<div class="grid2">
+<section class="card" aria-labelledby="details-h">
+  <h2 id="details-h">Details</h2>
+  <dl>
+    <dt>Status</dt><dd>{{ status_pill(item.status) }}{% if item.is_live %} <span class="pill ok">live</span>{% endif %}{% if item.needs_rereview %} <span class="pill warn">needs re-review</span>{% endif %}</dd>
+    <dt>Slug</dt><dd>{{ item.slug }}</dd>
+    <dt>Owner</dt><dd>{{ item.owner_id }}</dd>
+    <dt>Topic</dt><dd>{{ item.topic or "-" }}</dd>
+    <dt>Audience</dt><dd>{{ item.audience|join(", ") or "-" }}</dd>
+    <dt>Revision</dt><dd>{{ item.current_revision }} (approved: {{ item.approved_revision or "-" }}, published: {{ item.published_revision or "-" }})</dd>
+    <dt>Approved by</dt><dd>{{ item.approved_by or "-" }}</dd>
+    <dt>Published (UTC)</dt><dd>{{ (item.published_at or "-")[:16]|replace("T", " ") }}</dd>
+    <dt>Review due (UTC)</dt><dd>{{ (item.review_due_at or "-")[:10] }}</dd>
+  </dl>
+  <p><a href="/content/{{ item.id }}/preview">Open reader preview</a>{% if actions.edit %} · <a href="/content/{{ item.id }}/edit">Edit</a>{% endif %}</p>
+</section>
+<section class="card" aria-labelledby="act-h">
+  <h2 id="act-h">Actions</h2>
+  {% set any = namespace(v=false) %}
+  {% if actions.submit %}{% set any.v = true %}
+  <form method="post" action="/content/{{ item.id }}/submit">{{ csrf_field(csrf) }}<button type="submit">Submit for review</button></form>
+  {% endif %}
+  {% if actions.review %}{% set any.v = true %}
+  <form method="post" action="/content/{{ item.id }}/approve" class="decision">{{ csrf_field(csrf) }}<h3>Approve revision {{ item.current_revision }}</h3>{{ confirm("approve", reason=False) }}<button type="submit">Approve</button></form>
+  <form method="post" action="/content/{{ item.id }}/reject" class="decision">{{ csrf_field(csrf) }}<h3>Reject</h3>{{ confirm("reject") }}<button type="submit" class="danger">Reject</button></form>
+  {% endif %}
+  {% if actions.publish %}{% set any.v = true %}
+  <form method="post" action="/content/{{ item.id }}/publish" class="decision">{{ csrf_field(csrf) }}<h3>Publish revision {{ item.current_revision }}</h3>{{ confirm("publish", reason=False) }}<button type="submit">Publish</button></form>
+  {% endif %}
+  {% if actions.periodic %}{% set any.v = true %}
+  <form method="post" action="/content/{{ item.id }}/periodic-review" class="decision">{{ csrf_field(csrf) }}<h3>Record periodic review</h3>{{ confirm("periodic", reason=False) }}<button type="submit" class="secondary">Still accurate</button></form>
+  {% endif %}
+  {% if actions.source %}{% set any.v = true %}
+  <form method="post" action="/content/{{ item.id }}/source-changed" class="decision">{{ csrf_field(csrf) }}<h3>A cited source changed</h3>{{ confirm("source", label="What changed (required)") }}<button type="submit" class="secondary">Flag for re-review</button></form>
+  {% endif %}
+  {% if actions.withdraw %}{% set any.v = true %}
+  <form method="post" action="/content/{{ item.id }}/withdraw" class="decision">{{ csrf_field(csrf) }}<h3>Withdraw</h3>{{ confirm("withdraw") }}<button type="submit" class="danger">Withdraw</button></form>
+  {% endif %}
+  {% if actions.recall %}{% set any.v = true %}
+  <form method="post" action="/content/{{ item.id }}/recall" class="decision">{{ csrf_field(csrf) }}<h3>Safety recall</h3>{{ confirm("recall") }}<button type="submit" class="danger">Recall</button></form>
+  {% endif %}
+  {% if not any.v %}<p class="muted">No actions are available to your role for this item in its current state.</p>{% endif %}
+</section>
+</div>
+<section class="card" aria-labelledby="prev-h"><h2 id="prev-h">Current revision</h2><article class="article">{{ preview }}</article></section>
+<div class="table-wrap"><table>
+  <caption>Revision history</caption>
+  <thead><tr><th scope="col">#</th><th scope="col">Title</th><th scope="col">Change note</th><th scope="col">By</th><th scope="col">When (UTC)</th></tr></thead>
+  <tbody>{% for r in revisions %}<tr><td>{{ r.revision_number }}</td><td>{{ r.title }}</td><td>{{ r.change_note }}</td><td>{{ r.created_by }}</td><td>{{ r.created_at[:16]|replace("T", " ") }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

@@ -1,0 +1,54 @@
+# Copyright 2026 Roy Woods
+[package]
+name = "guidopress"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+description = "Rust port of Guidopress. Research and non-clinical use only. Synthetic data only."
+authors = ["Roy Woods"]
+
+[features]
+default = []
+ai = ["dep:reqwest"]
+
+[dependencies]
+ammonia = "4"
+axum = { version = "0.8", features = ["macros"] }
+base64 = "0.22"
+time = { version = "0.3", features = ["formatting", "parsing", "macros"] }
+clap = { version = "4", features = ["derive"] }
+hex = "0.4"
+html-escape = "0.2"
+jsonwebtoken = "10.3"
+rand = "0.8"
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "blocking"], optional = true }
+rusqlite = { version = "0.41", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+tower = "0.5"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["json", "env-filter"] }
+unicode-normalization = "0.1"
+
+[dev-dependencies]
+http-body-util = "0.1"
+tempfile = "3"
+tower = { version = "0.5", features = ["util"] }
+
+[[bin]]
+name = "guidopress"
+path = "src/bin/guidopress.rs"
+
+[[bin]]
+name = "guidopress-parity"
+path = "src/bin/guidopress-parity.rs"
+
+[[bin]]
+name = "guidopress-ai"
+path = "src/bin/guidopress-ai.rs"
+required-features = ["ai"]
